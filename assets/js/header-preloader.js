@@ -8,7 +8,6 @@
 	}
 
 	var videoBg = root.querySelector('.header-video-bg');
-	var DESKTOP_MQ = window.matchMedia('(min-width: 768px)');
 	var WIDE_MQ = window.matchMedia('(min-width: 1200px)');
 	var REDUCE_MQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 	var MAX_WAIT = 10000;
@@ -119,14 +118,21 @@
 
 	function heroReady() {
 		if (REDUCE_MQ.matches) {
-			return Promise.resolve(false);
+			if (videoBg) {
+				videoBg.classList.add('is-fallback');
+			}
+			return whenImage(root.querySelector('.header-video-bg__placeholder'));
 		}
 
-		if (DESKTOP_MQ.matches) {
-			return whenVideo(root.querySelector('.header-video-bg__media'));
-		}
-
-		return whenImage(root.querySelector('.header-video-bg__placeholder'));
+		return whenVideo(root.querySelector('.header-video-bg__media')).then(function (ok) {
+			if (ok) {
+				return true;
+			}
+			if (videoBg) {
+				videoBg.classList.add('is-fallback');
+			}
+			return whenImage(root.querySelector('.header-video-bg__placeholder'));
+		});
 	}
 
 	window.setTimeout(function () { reveal(false); }, MAX_WAIT);

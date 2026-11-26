@@ -35,12 +35,12 @@ function didapress_4_custom_layout_g_preloader_flag() {
 		return;
 	}
 
-	$video_src = get_stylesheet_directory_uri() . '/assets/video/Hochrad_Drohnenvideo.mp4';
-	$image_src = get_stylesheet_directory_uri() . '/assets/img/video-placeholder.jpg';
+	$video_src        = get_stylesheet_directory_uri() . '/assets/video/Hochrad_Drohnenvideo.mp4';
+	$video_src_mobile = get_stylesheet_directory_uri() . '/assets/video/Hochrad_Drohnenvideo-mobile.mp4';
 
 	echo '<script>';
 	echo '(function(){';
-	echo 'var src=window.matchMedia("(min-width: 768px)").matches?' . wp_json_encode( $video_src ) . ':' . wp_json_encode( $image_src ) . ';';
+	echo 'var src=window.matchMedia("(max-width: 767.98px)").matches?' . wp_json_encode( $video_src_mobile ) . ':' . wp_json_encode( $video_src ) . ';';
 	echo 'window.hochradHeaderMedia=src;';
 	echo 'document.documentElement.classList.add("is-header-opening");';
 	echo 'try{if(localStorage.getItem("hochrad-header-ready")!==src){document.documentElement.classList.add("is-layout-g-loading");}}';

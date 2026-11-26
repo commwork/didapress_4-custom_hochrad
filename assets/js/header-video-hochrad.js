@@ -1,13 +1,8 @@
 /**
- * Page header layout H: wallpaper video autoplay on desktop, paused on mobile.
+ * Homepage header video: muted autoplay, with the still image as fallback.
  */
 (function () {
-	var DESKTOP_MQ = '(min-width: 992px)';
 	var REDUCE_MQ = '(prefers-reduced-motion: reduce)';
-
-	function isDesktop() {
-		return window.matchMedia(DESKTOP_MQ).matches;
-	}
 
 	function prefersReducedMotion() {
 		return window.matchMedia(REDUCE_MQ).matches;
@@ -65,14 +60,22 @@
 			}
 		});
 
+		function showFallback() {
+			root.classList.add('is-fallback');
+			setPlaying(root, video, false);
+		}
+
 		function applyMode() {
-			if (isDesktop() && !prefersReducedMotion()) {
-				setPlaying(root, video, true);
+			if (prefersReducedMotion()) {
+				showFallback();
 				return;
 			}
 
-			setPlaying(root, video, false);
+			root.classList.remove('is-fallback');
+			setPlaying(root, video, true);
 		}
+
+		video.addEventListener('error', showFallback);
 
 		if (playBtn) {
 			playBtn.addEventListener('click', function () {
@@ -86,8 +89,8 @@
 			});
 		}
 
-		if (typeof window.matchMedia(DESKTOP_MQ).addEventListener === 'function') {
-			window.matchMedia(DESKTOP_MQ).addEventListener('change', applyMode);
+		if (typeof window.matchMedia(REDUCE_MQ).addEventListener === 'function') {
+			window.matchMedia(REDUCE_MQ).addEventListener('change', applyMode);
 		}
 
 		applyMode();
