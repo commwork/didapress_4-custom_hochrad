@@ -518,18 +518,15 @@ body.home {
 
 article {
     &.news-event {
-        .news-article-card {
-            padding: 1em;
-            border-radius: 10px;
-            background-color: rgba(#c10a27, 0.1); 
-            
+        .news-article-card {           
             .news-article-date.meta {
                 background-color: #c10a27;
                 color: #fff;
                 padding: 0.65em .75em;
                 border-radius: 10px;
-                margin-top: -.3em;
+                margin-top: -.7em;
                 gap: 0.7em;
+                max-width: max-content;
 
                 &::before {
                     width: 18px !important;

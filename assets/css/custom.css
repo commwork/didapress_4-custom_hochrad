@@ -426,18 +426,14 @@ body.home > main > .section.section--home-special > .container > .home-special-q
   display: none !important;
 }
 
-article.news-event .news-article-card {
-  padding: 1em;
-  border-radius: 10px;
-  background-color: rgba(193, 10, 39, 0.1);
-}
 article.news-event .news-article-card .news-article-date.meta {
   background-color: #c10a27;
   color: #fff;
   padding: 0.65em 0.75em;
   border-radius: 10px;
-  margin-top: -0.3em;
+  margin-top: -0.7em;
   gap: 0.7em;
+  max-width: max-content;
 }
 article.news-event .news-article-card .news-article-date.meta::before {
   width: 18px !important;
